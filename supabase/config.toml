@@ -1,0 +1,81 @@
+#:schema https://supabase.com/schemas/config/v1.json
+# Développement / recette locale uniquement. Aucun projet cloud n’est lié.
+project_id = "vendiai-recette"
+
+[api]
+enabled = true
+port = 55321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+auto_expose_new_tables = false
+
+[db]
+port = 55322
+shadow_port = 55320
+major_version = 17
+health_timeout = "2m"
+
+[db.migrations]
+enabled = true
+
+[db.seed]
+enabled = false
+
+[db.pooler]
+enabled = false
+
+[studio]
+enabled = false
+
+[realtime]
+enabled = false
+
+[edge_runtime]
+enabled = false
+
+[analytics]
+enabled = false
+
+[local_smtp]
+enabled = true
+port = 55324
+
+[storage]
+enabled = true
+file_size_limit = "5MiB"
+
+[storage.s3_protocol]
+enabled = false
+
+[storage.vector]
+enabled = false
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3210"
+additional_redirect_urls = [
+  "http://127.0.0.1:3210/auth/callback",
+  "http://127.0.0.1:3210/auth/callback?flow=recovery",
+  "https://127.0.0.1:3443/auth/callback",
+  "https://127.0.0.1:3443/auth/callback?flow=recovery",
+]
+enable_signup = true
+enable_anonymous_sign_ins = false
+minimum_password_length = 12
+jwt_expiry = 900
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[auth.rate_limit]
+email_sent = 30
+
+[auth.email]
+enabled = true
+enable_confirmations = true
+secure_password_change = true
+max_frequency = "1s"

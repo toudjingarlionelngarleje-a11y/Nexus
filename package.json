@@ -1,0 +1,57 @@
+{
+  "name": "vendiai",
+  "version": "1.2.1",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:unit": "tsx --test --test-concurrency=1 tests/unit/*.test.ts tests/unit/*.test.mjs tests/unit/*.test.mts",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:protection": "node scripts/check-protection.mjs",
+    "format": "prettier --write src tests scripts preview deploy/*.mjs .github/workflows compose.preproduction.yaml compose.ghcr.yaml next.config.ts playwright.config.ts public/sw.js",
+    "supabase:local": "node scripts/supabase-local.mjs start",
+    "supabase:stop": "node scripts/supabase-local.mjs stop",
+    "dev:local": "node scripts/dev-local.mjs",
+    "recette:locale": "node scripts/recette-locale.mjs",
+    "preproduction:check": "node --env-file=.env.preproduction deploy/preflight.mjs",
+    "recette:https": "node scripts/recette-https.mjs",
+    "recette:proprietaire": "node scripts/recette-https.mjs --owner",
+    "recette:ia": "node --env-file=.env.recette-ia.local --import tsx scripts/recette-ia.mts",
+    "apercu:fichier": "node preview/build.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/noto-sans-arabic": "5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.0",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.119.1",
+    "lucide-react": "1.75.0",
+    "next": "16.4.6",
+    "qrcode-generator": "2.0.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "sharp": "0.35.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@electric-sql/pglite": "0.5.16",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "20.19.43",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.1",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

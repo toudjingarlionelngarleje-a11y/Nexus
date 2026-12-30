@@ -1,0 +1,17 @@
+# Seuls les fichiers nécessaires au build sont envoyés au démon Docker.
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!next.config.ts
+!postcss.config.mjs
+!tsconfig.json
+!src/
+!src/**
+!public/
+!public/**
+!deploy/
+!deploy/preflight.mjs
+**/.env*
+**/*.pem
+**/*.key

@@ -1,0 +1,54 @@
+name: vendiai-preproduction
+
+services:
+  app:
+    build: .
+    image: vendiai:1.2.1-preproduction
+    init: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    command: ['/bin/sh', '-ec', 'node /app/preflight.mjs && exec node /app/server.js']
+    environment:
+      VENDIAI_HOST: ${VENDIAI_HOST:?Renseigner le domaine de préproduction.}
+      VENDIAI_SITE_URL: https://${VENDIAI_HOST:?Renseigner le domaine de préproduction.}
+      SUPABASE_URL: ${SUPABASE_URL:?Renseigner le projet Supabase de préproduction.}
+      SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?Renseigner la clé publishable de préproduction.}
+      VENDIAI_ALLOW_EMBED: 'false'
+      VENDIAI_TRUST_CADDY: 'true'
+      VENDIAI_AUTH_RATE_REQUIRED: ${VENDIAI_AUTH_RATE_REQUIRED:-false}
+      VENDIAI_AUTH_GOOGLE: ${VENDIAI_AUTH_GOOGLE:-false}
+      VENDIAI_AUTH_PHONE: ${VENDIAI_AUTH_PHONE:-false}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      VENDIAI_CLIENT_VAULT_KEYS: ${VENDIAI_CLIENT_VAULT_KEYS:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6-luna}
+      OPENAI_REASONING_MODEL: ${OPENAI_REASONING_MODEL:-gpt-6.2-sol}
+      OPENAI_SEARCH_MODEL: ${OPENAI_SEARCH_MODEL:-gpt-6-luna}
+      VENDIAI_AI_WEB_SEARCH: ${VENDIAI_AI_WEB_SEARCH:-false}
+      VENDIAI_AI_PROVIDER: openai
+      VENDIAI_AI_DAILY_LIMIT: ${VENDIAI_AI_DAILY_LIMIT:-12}
+      VENDIAI_AI_MAX_PARALLEL: ${VENDIAI_AI_MAX_PARALLEL:-1}
+
+  caddy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    ports:
+      - '80:80'
+      - '443:443'
+    environment:
+      VENDIAI_HOST: ${VENDIAI_HOST:?Renseigner le domaine de préproduction.}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  caddy-data:
+  caddy-config:

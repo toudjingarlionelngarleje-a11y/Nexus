@@ -14,7 +14,6 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
 lib64/
 parts/
 sdist/
@@ -221,3 +220,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Règles VendiAI (les exceptions de gabarits suivent les exclusions)
+node_modules/
+.next/
+.env*
+!/.env.example
+!/.env.preproduction.example
+!/.env.recette-ia.example
+!/.env.vercel.example
+.git-credentials
+.netrc
+.DS_Store
+next-env.d.ts
+VendiAI/Ouvrir VendiAI.html
+*.pem
+*.key
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+.cache/
+.local/
+.npm/
+.supabase/
+supabase/.temp/
+supabase/.branches/
+VendiAI-*.zip
+VendiAI-*.bundle
