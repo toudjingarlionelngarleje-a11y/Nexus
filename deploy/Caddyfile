@@ -1,0 +1,44 @@
+{
+	admin off
+	default_bind {$VENDIAI_BIND:0.0.0.0}
+	http_port {$VENDIAI_HTTP_PORT:80}
+	log default {
+		format filter {
+			wrap json
+			fields {
+				request>uri delete
+				request>headers delete
+			}
+		}
+	}
+	servers {
+		protocols h1 h2
+		timeouts {
+			read_header 10s
+			read_body 75s
+			write 150s
+			idle 60s
+		}
+	}
+}
+
+https://{$VENDIAI_HOST} {
+	header {
+		Strict-Transport-Security "max-age=86400"
+		-Server
+	}
+
+	@write method POST PATCH PUT DELETE
+	request_body @write {
+		max_size 6291456
+	}
+
+	reverse_proxy {$VENDIAI_UPSTREAM:app:3000} {
+		# Pas de trusted_proxies : Caddy reconstruit les en-têtes X-Forwarded-* depuis la connexion directe.
+		header_up -Forwarded
+		transport http {
+			dial_timeout 3s
+			response_header_timeout 80s
+		}
+	}
+}

@@ -1,0 +1,96 @@
+.owner-card {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  min-inline-size: 0;
+  padding: clamp(16px, 3vw, 26px);
+}
+.owner-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  border-inline-start: 3px solid var(--brand);
+}
+.owner-card .module-heading {
+  margin: 0;
+}
+.owner-form {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  inline-size: min(100%, 760px);
+  padding: clamp(12px, 2vw, 18px);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+}
+.owner-form > .field-grid,
+.owner-form > .field {
+  inline-size: 100%;
+}
+.owner-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.owner-check input {
+  accent-color: var(--brand);
+  inline-size: 16px;
+  block-size: 16px;
+}
+.security-enrollment {
+  display: grid;
+  gap: 10px;
+  min-inline-size: 0;
+}
+.security-enrollment img {
+  max-inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  image-rendering: pixelated;
+}
+.owner-card code {
+  display: inline-block;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.owner-records {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  inline-size: 100%;
+}
+.owner-records li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.owner-record-copy {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.owner-record-copy .state-tag {
+  margin-inline-start: 8px;
+}
+.owner-record-copy p,
+.owner-records time {
+  color: var(--muted);
+}
+.dashboard-announcement {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.dashboard-announcement strong {
+  margin-block-end: 4px;
+  display: block;
+}

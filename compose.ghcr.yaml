@@ -1,0 +1,5 @@
+# Appliquer avec compose.preproduction.yaml, puis utiliser « up --no-build ».
+services:
+  app:
+    image: ${VENDIAI_GHCR_IMAGE:?Renseigner l’image VendiAI par son digest GHCR.}
+    pull_policy: missing
