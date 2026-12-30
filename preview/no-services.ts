@@ -17,6 +17,13 @@ export async function getWorkspace() {
 export function supabaseConfig() {
   return null;
 }
+// Aucune base dans l’aperçu : les pages n’appellent ces fonctions que si `db` existe.
+export async function ownerGate() {
+  return { state: 'none' as const };
+}
+export async function dashboardDisplay() {
+  return null;
+}
 export async function verifiedAccount() {
   return null;
 }

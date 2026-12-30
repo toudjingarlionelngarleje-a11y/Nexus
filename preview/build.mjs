@@ -12,6 +12,7 @@ const paths = new Map([
   ['@/lib/server/workspace', 'no-services.ts'],
   ['@/lib/server/env', 'no-services.ts'],
   ['@/lib/server/supabase', 'no-services.ts'],
+  ['@/lib/server/owner', 'no-services.ts'],
 ]);
 const dataURI = (bytes, media) => `data:${media};base64,${bytes.toString('base64')}`;
 const asset = async (path, mime) => dataURI(await readFile(join(root, path)), mime);
@@ -56,7 +57,7 @@ const script = await build({
       name: 'vendiai-standalone',
       setup(builder) {
         builder.onResolve(
-          { filter: /^(next\/(link|navigation|image)|@\/lib\/server\/(locale|workspace|env|supabase))$/ },
+          { filter: /^(next\/(link|navigation|image)|@\/lib\/server\/(locale|workspace|env|supabase|owner))$/ },
           ({ path }) => ({ path: join(root, 'preview', paths.get(path)) }),
         );
       },
